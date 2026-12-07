@@ -42,7 +42,7 @@
 <script>
 (() => {
   'use strict';
-  const allowed = ["li", "x", "wa", "fb", "rd", "pr", "g5", "gpt", "poe", "gem", "cla", "yt"];
+  const allowed = ["li", "x", "wa", "fb", "rd", "pr", "g5", "gpt", "poe", "gem", "cla", "yt", "t1", "t2"];
   const checkouts = ["https://buy.stripe.com/3cI9AUcMWe0paZ16mm2wU02", "https://buy.stripe.com/eVqfZi9AKbShd79dOO2wU03"];
   const query = new URLSearchParams(location.search).get('c');
   let channel = allowed.includes(query) ? query : null;
