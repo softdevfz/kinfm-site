@@ -183,6 +183,14 @@
   .quick .line-button, .list-controls button { width: 100% }
   .guide-sample .actions { gap: 12px }
 }
+/* On a phone the questions page opens with a question in view. */
+@media screen and (max-width: 600px) {
+  .guide:has(> #interview) { padding-top: 20px }
+  #interview .interview-intro > div > .eyebrow, #interview .quick h2 + p { display: none }
+  #interview h1 { font-size: 2rem; margin-bottom: 12px }
+  #interview .interview-lead { font-size: 1rem; line-height: 1.45 }
+  #interview .interview-intro { gap: 16px }
+}
 @media (max-height: 400px), (max-width: 319px) {
   .guide-bar { position: static; flex-wrap: wrap }
 }
