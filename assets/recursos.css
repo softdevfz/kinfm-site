@@ -24,6 +24,7 @@
 .resource-list h3 a:focus-visible { outline: none }
 .resource-list h3 a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px }
 .resource-list p { margin: 0 }
+.home-tools > p { margin-top: 24px }
 .resource-list .resource-when { color: var(--accent); font-size: .93rem; font-weight: 600; margin-bottom: 6px }
 @media print {
   .resource-list { display: block }
