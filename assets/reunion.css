@@ -1,0 +1,143 @@
+/* Override the site's A5 gift card and use the paper selected in the print dialog. */
+@page { size: auto; margin: 14mm }
+
+@media screen {
+  #reunion-tool h1 { font-size: clamp(2rem, 4vw, 3.25rem) }
+  #reunion-plan { border-top: 5px solid var(--accent); box-shadow: 7px 7px var(--sage) }
+  .reunion-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .reunion-inputs label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: .9rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .reunion-inputs input, .reunion-controls textarea {
+    background: white;
+    color: var(--ink);
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px;
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  #reunion-plan .fine { font-size: .84rem; margin: 0 }
+  #reunion-result {
+    padding: 12px;
+    border-radius: 6px;
+    color: var(--ink);
+    background: var(--sage);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  #reunion-pieces { border-block: 1px solid var(--line); padding-block: 40px }
+  .reunion-public {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 60px);
+  }
+  .reunion-public section { display: flex; flex-direction: column }
+  .reunion-public h2, #reunion-host h2 { margin-bottom: 10px }
+  .reunion-public .fine { margin-bottom: 20px }
+  .reunion-paper, #reunion-message {
+    background: var(--white);
+    padding: clamp(16px, 2.5vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin: 0 0 20px;
+    flex: 1;
+  }
+  .reunion-paper { text-align: center; max-height: 23rem; overflow: auto }
+  #reunion-times {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    list-style: none;
+    gap: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  #reunion-times li {
+    font-size: 1.16rem;
+    font-weight: 600;
+    padding-block: 10px;
+    border-block: 1px solid var(--line);
+  }
+  .reunion-paper p { margin: 12px 0 0 }
+  #reunion-message { border-left: 4px solid var(--accent) }
+  .reunion-controls button { padding: 10px 14px; font-size: .9rem }
+  .reunion-controls [role="status"] { color: var(--accent-dark); margin: 8px 0 0; font-size: .9rem }
+  #reunion-host { margin-top: 40px }
+  #reunion-host > p { margin-bottom: 12px }
+  .reunion-log { max-height: 26rem; overflow: auto; margin-top: 18px }
+  .reunion-log table {
+    width: 100%;
+    min-width: 560px;
+    background: var(--white);
+    border-spacing: 0;
+    text-align: left;
+    font-size: .94rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .reunion-log th, .reunion-log td { padding: 12px; border: 1px solid var(--line); height: 48px }
+  .reunion-log th { background: var(--sage); position: sticky; top: 0 }
+  .reunion-log td:first-child { white-space: nowrap }
+  #reunion-tool h3 { margin: 32px 0 10px; font-size: 1.12rem }
+}
+
+@media screen and (max-width: 920px) {
+  .reunion-public { grid-template-columns: minmax(0, 1fr) }
+  #reunion-plan { padding: 20px }
+}
+@media screen and (max-width: 480px) {
+  .reunion-inputs { grid-template-columns: minmax(0, 1fr) }
+  .reunion-inputs label { flex-direction: row; align-items: center }
+  .reunion-inputs input { width: 56%; flex-shrink: 0 }
+}
+
+@media screen {
+  .reunion-paper .sign-title { text-align: center; margin: 0 0 12px }
+}
+
+@media print {
+  #reunion-tool .interview-intro, #reunion-tool .guide-tips, .reunion-controls,
+  .reunion-public h2, .reunion-public .fine,
+  #reunion-tool:not([data-print="sign"]) #reunion-sign,
+  #reunion-tool:not([data-print="invite"]) #reunion-invite,
+  #reunion-tool:is([data-print="sign"], [data-print="invite"]) #reunion-host { display: none }
+
+  /* At most 30 rows of 7 mm, leaving room for the next-day key even on Letter. */
+  .reunion-paper { text-align: center; color: black; break-inside: avoid }
+  #reunion-times {
+    display: grid;
+    grid-template-columns: 1fr;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font: bold 38pt/24mm Arial, sans-serif;
+  }
+  #reunion-times[data-columns="2"] { grid-template-columns: repeat(2, 1fr); font-size: 24pt; line-height: 16mm }
+  #reunion-times[data-columns="3"] { grid-template-columns: repeat(3, 1fr); font-size: 16pt; line-height: 10mm }
+  #reunion-times[data-columns="4"] { grid-template-columns: repeat(4, 1fr); font-size: 12pt; line-height: 7mm }
+  #reunion-times li { white-space: nowrap; border-bottom: .5pt solid #888 }
+  .reunion-paper p { margin: 4mm 0 0; font: 14pt/1.3 Arial, sans-serif }
+  .reunion-paper .sign-title { margin: 0 0 5mm; font-size: 20pt; line-height: 1.2 }
+  #reunion-message { font: 16pt/1.5 Georgia, serif }
+  #reunion-host h2 { margin-top: 0 }
+  .reunion-log table { width: 100%; border-collapse: collapse; table-layout: fixed; font: 10pt/1.3 Arial, sans-serif }
+  .reunion-log thead { display: table-header-group }
+  .reunion-log tr { break-inside: avoid }
+  .reunion-log td, .reunion-log th { border: .6pt solid black; text-align: left; padding: 2mm }
+  .reunion-log th:last-child { width: 31% }
+  .reunion-log td { height: 15mm }
+}
