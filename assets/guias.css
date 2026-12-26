@@ -209,6 +209,9 @@
   #picked li { padding: 6pt 0 15pt }
 }
 
+.guide-more { max-width: 860px; margin: 28px auto 0 }
+@media print { .guide-more { display: none } }
+
 /* Family photo worksheet */
 @media screen {
   .photo-paper, #photo-tool.interactive .photo-value { display: none }

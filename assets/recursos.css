@@ -1,0 +1,31 @@
+.resources { max-width: 1000px; margin-inline: auto }
+.resources .interview-lead { max-width: 640px }
+.resource-free { color: var(--muted); max-width: 640px }
+.resource-group { margin-top: 48px }
+.resource-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.resource-list li {
+  position: relative;
+  padding: 22px 24px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.resource-list li:hover { border-color: var(--accent) }
+.resource-list h3 { margin: 0 0 8px; font: 600 1.3rem/1.2 var(--serif) }
+.resource-list h3 a { color: inherit; text-underline-offset: 4px }
+.resource-list h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 16px }
+.resource-list h3 a:focus-visible { outline: none }
+.resource-list h3 a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px }
+.resource-list p { margin: 0 }
+.resource-list .resource-when { color: var(--accent); font-size: .93rem; font-weight: 600; margin-bottom: 6px }
+@media print {
+  .resource-list { display: block }
+  .resource-list li { border: 0; padding: 6pt 0; break-inside: avoid }
+}

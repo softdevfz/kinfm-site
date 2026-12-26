@@ -1,0 +1,108 @@
+@media screen {
+  #ann-tool h1 { font-size: clamp(2rem, 4.2vw, 3.35rem) }
+  .ann-example { border-top: 5px solid var(--accent); box-shadow: 6px 6px 0 var(--sage) }
+  .ann-example p {
+    font: 400 1.24rem/1.35 var(--serif);
+    color: var(--ink);
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .ann-example p:last-child { margin-bottom: 0 }
+  .ann-example strong, #ann-scenes strong, .ann-cue {
+    display: block;
+    font: 600 .85rem/1.4 var(--sans);
+    color: var(--accent-dark);
+    margin-bottom: 4px;
+  }
+  #ann-tool .guide-bar { margin-top: 36px }
+  #ann-questions { padding-top: 32px }
+  #ann-questions .guide-tips { margin-top: 0 }
+  #ann-scenes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+  }
+  #ann-scenes h3, #ann-title { margin: 0 0 14px; font: 400 1.55rem/1.15 var(--serif); letter-spacing: -.03em }
+  #ann-scenes .quick { padding: clamp(18px, 2.4vw, 30px) }
+  #ann-scenes input { margin-top: 0 }
+  #ann-scenes label:has(:checked) { background: var(--sage) }
+  #ann-scenes .choices label { padding: 14px 10px; gap: 12px }
+  #ann-tool select {
+    font: inherit;
+    min-height: 44px;
+    max-width: 100%;
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+    outline-offset: 3px;
+    color: var(--ink);
+    background: var(--white);
+    padding: 8px;
+  }
+  .ann-version, .ann-edit, .ann-edit label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+  }
+  .ann-version { font-weight: 600 }
+  .ann-edit { font-size: .9rem }
+  .ann-edit label { margin-right: auto }
+  .ann-edit button {
+    padding: 6px 4px;
+    background: none;
+    border: 0;
+    color: var(--accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .ann-edit button:disabled { text-decoration: none }
+  #ann-sheet {
+    margin: 24px 0;
+    width: 100%;
+    table-layout: fixed;
+    border-spacing: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--white);
+  }
+  #ann-sheet :is(td, th) { padding: clamp(16px, 2.6vw, 28px); text-align: left }
+  #ann-sheet td { border-top: 1px solid var(--line) }
+  #ann-names { font-size: .9rem; color: var(--muted) }
+  .ann-line { font-size: 1.1rem; margin: 0 0 12px }
+  #ann-status { color: var(--accent-dark); margin: 12px 0 }
+  #ann-text { width: 100%; padding: 12px; border-radius: 6px; margin: 0 0 14px }
+  #ann-tool .guide-tips h3 { margin: 26px 0 10px }
+}
+@media screen and (max-width: 850px) {
+  #ann-scenes { grid-template-columns: minmax(0, 1fr); gap: 16px }
+}
+@media screen and (max-width: 600px) {
+  .ann-edit label, .ann-version select, #ann-tool .list-controls button { width: 100% }
+  .ann-edit { gap: 4px 10px }
+  .ann-edit select { flex: 1 }
+}
+@media print {
+  @page { size: auto; margin: 14mm }
+  .ann-screen, .ann-edit, #ann-tool.interactive #ann-questions { display: none !important }
+  /* Repeat the interview heading even on the unenhanced question list. */
+  #ann-questions { display: table; width: 100% }
+  #ann-questions > .print-note { display: table-header-group }
+  #ann-scenes { display: table-row-group }
+  #ann-scenes .quick { display: table-row; break-inside: avoid }
+  #ann-sheet { width: 100%; border-collapse: collapse }
+  #ann-sheet thead { display: table-header-group }
+  #ann-sheet tbody.print-note { display: table-row-group }
+  #ann-sheet th { text-align: left; padding-bottom: 2mm }
+  #ann-title { margin: 0 0 2mm; font: bold 14pt/1.15 Georgia, serif }
+  #ann-names, #ann-sheet .print-note { font: 10pt/1.35 Arial, sans-serif; white-space: pre-line }
+  #ann-sheet tr { break-inside: avoid }
+  #ann-sheet tbody.print-note p { margin: 0 0 2mm }
+  #ann-rows td { padding: 3mm 0; border-top: .5pt solid #666 }
+  #ann-rows .ann-cue { font: bold 10pt Arial, sans-serif; margin: 0 0 1mm }
+  #ann-rows .ann-line { margin: 0 0 1mm }
+  #ann-rows .print-note { line-height: 2 }
+  #ann-scenes h3 { margin: 3mm 0 1mm }
+  #ann-scenes ul { list-style: decimal }
+  #ann-scenes label { padding: 0 }
+}
