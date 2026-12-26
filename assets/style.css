@@ -1592,3 +1592,8 @@ input::placeholder {
  .gift-page .gift-card{width:128mm;min-height:160mm;aspect-ratio:auto;padding:10mm;border:1pt solid #b74a30;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  .gift-page .gift-card h2{font-size:25pt}.gift-page .gift-card p{font-size:10pt;line-height:1.4}
 }
+
+.gift-song{max-width:860px;margin:48px auto;padding:28px;border:1px solid var(--line,#cfcabb);border-radius:16px}
+.gift-song h2{font-size:clamp(1.4rem,2.4vw,1.8rem);margin:0 0 10px}
+.gift-song p{margin:0 0 12px}
+@media print{.gift-song{display:none}}
