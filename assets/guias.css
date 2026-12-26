@@ -1,0 +1,210 @@
+.guide {
+  max-width: 1150px;
+  padding-block: clamp(32px, 5vw, 76px) 72px;
+  overflow-wrap: anywhere;
+}
+.guide h1 {
+  font-size: clamp(2.3rem, 4.7vw, 3.9rem);
+  line-height: 1.06;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+.guide h2 {
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+.guide .legal-content, .question-bank, .guide-tips, #list, .guide-sample, .guide-bar {
+  max-width: 860px;
+  margin-inline: auto;
+}
+.interview-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 84px);
+  margin-bottom: 44px;
+}
+.interview-lead { font-size: 1.13rem; line-height: 1.55 }
+.permission {
+  border-left: 3px solid var(--accent);
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: .93rem;
+  margin: 28px 0 0;
+}
+.permission strong { display: block; color: var(--ink) }
+.quick, #list {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(20px, 3vw, 42px);
+}
+.quick h2 { font-size: clamp(1.55rem, 2.5vw, 2rem) }
+.quick p { color: var(--muted); font-size: .94rem; margin-bottom: 14px }
+.guide button, .guide input, .guide textarea { font: inherit; line-height: 1.4 }
+.guide button { font-weight: 600; min-height: 44px }
+.guide button:disabled, .guide [aria-disabled="true"] { opacity: .6; cursor: default }
+.guide .line-button {
+  color: var(--accent-dark);
+  border: 1px solid;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: transparent;
+}
+.guide .line-button:hover:not(:disabled) { background: var(--paper) }
+.quick .line-button { margin-top: 12px; font-size: .9rem }
+.choices { padding-left: 1.5em; margin: 0 }
+.choices li { border-top: 1px solid var(--line); line-height: 1.5 }
+.choices label { display: block; padding-block: 15px }
+.interactive .choices { padding: 0; list-style: none }
+.interactive .choices label {
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+  gap: 15px;
+}
+.choices input {
+  flex: 0 0 auto;
+  width: 1.15em;
+  height: 1.15em;
+  accent-color: var(--accent);
+  margin: .18em 0 0 3px;
+}
+.choices input:checked + span { color: var(--accent-dark); font-weight: 600 }
+.choices label:hover { background: var(--white) }
+.quick .choices label { padding-block: 12px }
+.guide-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-block: 8px;
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+}
+.guide-bar a, .guide-bar button, #picked button {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 3px;
+  min-height: 44px;
+  color: var(--accent-dark);
+  font-size: .91rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide-bar a:last-child {
+  margin-left: auto;
+  padding: 6px 14px;
+  background: var(--sage);
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  gap: 10px;
+}
+#total {
+  color: white;
+  background: var(--ink);
+  text-align: center;
+  border-radius: 2em;
+  min-width: 1.8em;
+  padding-inline: .4em;
+  font-variant-numeric: tabular-nums;
+}
+.guide :is([tabindex], input, a, button, textarea) { scroll-margin-top: 80px }
+#topics { padding-top: 34px }
+.topic-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 16px;
+  padding: 0;
+  list-style: none;
+  margin-bottom: 0;
+}
+.topic-links a { display: block; padding: 10px 0; font-weight: 500; line-height: 1.45 }
+.question-topic { margin-top: 42px }
+.question-topic h3 {
+  display: flex;
+  gap: 16px;
+  font: 400 clamp(1.45rem, 3vw, 1.9rem)/1.2 var(--serif);
+  letter-spacing: -.035em;
+  align-items: baseline;
+  margin: 0 0 15px;
+}
+.question-topic h3 span {
+  font: 600 .85rem var(--sans);
+  color: var(--accent);
+  letter-spacing: .07em;
+}
+#list, .guide-tips, .guide-sample { margin-top: 56px }
+.custom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.custom label { grid-column: 1 / -1; font-weight: 600 }
+.custom input, #manual textarea {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--muted);
+  color: var(--ink);
+  background: white;
+  padding: 10px;
+}
+#feedback { margin: 12px 0; color: var(--accent-dark); font-size: .94rem }
+#picked { padding-left: 1.4rem }
+#picked li { border-bottom: 1px solid var(--line); padding-block: 10px }
+#picked button { margin-left: 10px; font-size: .86rem }
+.list-controls { display: flex; gap: 12px; flex-wrap: wrap }
+#list .fine, #manual { margin: 16px 0 0 }
+.guide-tips ul { padding-left: 1.2em }
+.guide-tips li { margin-bottom: 12px }
+.guide-tips li::marker { color: var(--accent) }
+.guide-sample {
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.print-note { display: none }
+@media (max-width: 920px) {
+  .interview-intro { grid-template-columns: 1fr; margin-bottom: 28px }
+  .topic-links { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 600px) {
+  .guide-bar { gap: 8px }
+  .guide-bar a, .guide-bar button { font-size: .82rem }
+  .guide-bar a:last-child { padding-inline: 8px; gap: 6px; flex-shrink: 0 }
+  .guide-bar button { line-height: 1.25 }
+  .topic-links { font-size: .92rem }
+  .quick .line-button, .list-controls button { width: 100% }
+  .guide-sample .actions { gap: 12px }
+}
+@media (max-height: 400px), (max-width: 319px) {
+  .guide-bar { position: static; flex-wrap: wrap }
+}
+@media print {
+  @page { margin: 16mm }
+  body, .guide { background: white; color: black; font: 11pt/1.4 Georgia, serif }
+  .guide { margin: 0; padding: 0; width: 100%; max-width: none }
+  .site-header, .skip, .footer, .guide-sample, .guide-bar, .guide button, .guide input,
+  .guide .eyebrow, .interview-lead, #topics, #interview:not(.print-list) #list, .print-list > :not(#list),
+  #list > :not(h2, .print-note, #picked) { display: none !important }
+  .print-list #list, .print-note, .interview-intro { display: block }
+  .interview-intro, .quick, #list, .permission, .guide-tips, .question-topic {
+    padding: 0; margin: 0; border: 0; background: white;
+  }
+  .guide h1 { font-size: 20pt; margin-bottom: 8pt }
+  .guide h2, .question-topic h3 { display: block; font-size: 15pt; margin: 14pt 0 5pt }
+  .guide h1, .guide h2, .guide h3, .quick p { break-after: avoid }
+  .question-topic h3 span { display: none }
+  .guide p, .guide li, .choices input:checked + span { color: black; font: inherit }
+  .guide li { break-inside: avoid }
+  #interview .choices { list-style: decimal; padding-left: 1.5em }
+  #interview .choices label { display: block; padding: 0 }
+  .choices li { border: 0; padding: 3pt 0 }
+  #picked li { padding: 6pt 0 15pt }
+}
