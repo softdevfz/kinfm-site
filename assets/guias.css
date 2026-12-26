@@ -187,7 +187,7 @@
   .guide-bar { position: static; flex-wrap: wrap }
 }
 @media print {
-  @page { margin: 16mm }
+  @page { size: auto; margin: 16mm }
   body, .guide { background: white; color: black; font: 11pt/1.4 Georgia, serif }
   .guide { margin: 0; padding: 0; width: 100%; max-width: none }
   .site-header, .skip, .footer, .guide-sample, .guide-bar, .guide button, .guide input,
@@ -330,4 +330,11 @@
     border: 1pt solid;
   }
   #photo-tool:not(.print-blank) #photo-pending:checked + span::before { content: "X" }
+}
+
+.guide-bar a { white-space: nowrap }
+@media (max-width: 380px) {
+  .guide-bar { gap: 8px }
+  .guide-bar a, .guide-bar button { font-size: .84rem }
+  .guide-bar a:last-child { padding-inline: 8px }
 }
