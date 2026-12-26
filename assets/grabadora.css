@@ -1,0 +1,90 @@
+#rec-page { max-width: 760px; margin-inline: auto }
+#rec-page h1 { font-size: clamp(2rem, 4.6vw, 3.3rem) }
+#rec-page [hidden] { display: none !important }
+.rec-intro { margin-bottom: 32px }
+#recorder { scroll-margin-top: 12px }
+#rec-page h2:focus, .rec-card:focus { outline: none }
+#rec-page h3 { font: 600 1.05rem/1.4 var(--sans); margin: 24px 0 8px }
+#rec-page .quick p { font-size: 1rem }
+#rec-page .button, #rec-page a.line-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px }
+#rec-page .button { border: 0 }
+#rec-page .line-button { min-height: 48px; margin: 0; font-size: 1rem; text-decoration: none; background: var(--white) }
+#rec-page audio { display: block; width: 100%; margin: 16px 0 }
+.rec-message {
+  background: var(--sage);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 0 0 16px;
+  font-weight: 600;
+}
+.rec-message.rec-bad { background: #fbe3d9; border-left: 5px solid var(--accent) }
+.rec-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px }
+.rec-pack { background: var(--paper); border-radius: 12px; padding: 4px 18px 18px }
+.rec-pack ul { padding-left: 1.2em; margin: 0 0 14px }
+.rec-field { display: block; font-weight: 600; margin-top: 24px }
+#rec-page select, #rec-page input[type=text], #rec-page textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+}
+#rec-topic-list { list-style: none; padding: 0; max-height: 360px; overflow-y: auto; margin-top: 8px }
+#rec-topic-list label, .rec-check { display: flex; gap: 14px; align-items: flex-start; cursor: pointer }
+.rec-add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end }
+#rec-page .rec-note { font-size: .92rem; color: var(--muted); margin: 8px 0 0; min-height: 1.4em }
+#rec-page .rec-label { font-size: .92rem; font-weight: 600; color: var(--accent-dark); margin: 0 0 6px }
+.rec-chosen { padding-left: 1.4em; margin: 0 0 12px }
+.rec-chosen li { border-top: 1px solid var(--line); padding: 12px 0 }
+.rec-chosen .rec-row { margin-top: 4px; gap: 4px 18px }
+#rec-page .rec-small { background: none; border: 0; padding: 6px 0; color: var(--accent-dark); font-size: .9rem; text-decoration: underline; text-underline-offset: 4px }
+#rec-page .rec-small:disabled { text-decoration: none }
+#rec-to-consent { margin-top: 18px }
+.rec-check { margin: 22px 0 4px; padding: 16px; background: var(--paper); border-radius: 12px; font-weight: 600 }
+.rec-check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--accent) }
+.rec-live { display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; margin-bottom: 14px }
+#rec-state::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .5em; border-radius: 2px; background: var(--muted) }
+.rec-on #rec-state::before { border-radius: 50%; background: #c62b1c; animation: rec-blink 1.6s infinite }
+@keyframes rec-blink { 50% { opacity: .35 } }
+@media (prefers-reduced-motion: reduce) { .rec-on #rec-state::before { animation: none } }
+#rec-time { font-size: 1.7rem; font-weight: 600; font-variant-numeric: tabular-nums }
+.rec-meter { height: 10px; border-radius: 5px; background: var(--sage); overflow: hidden }
+.rec-meter i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left }
+.rec-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 210px;
+  margin: 16px 0;
+  padding: 20px;
+  background: var(--paper);
+  border-radius: 14px;
+}
+#rec-page #rec-card-text { margin: 0; color: var(--ink); font: 400 clamp(1.6rem, 6vw, 2.3rem)/1.25 var(--serif) }
+#rec-page .rec-long #rec-card-text { font-size: clamp(1.2rem, 4.4vw, 1.5rem); line-height: 1.4 }
+.rec-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px }
+#rec-page .rec-pair button { min-height: 56px; padding: 8px }
+#rec-finish { width: 100%; margin-top: 10px }
+#rec-add-box { margin-top: 20px }
+#rec-add-box summary { min-height: 44px; font-weight: 600; cursor: pointer }
+.rec-notes label { display: block; margin-bottom: 14px; font-weight: 600 }
+#rec-index { resize: vertical; line-height: 1.6 }
+.rec-end { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 28px }
+.rec-kept { list-style: none; padding: 0; margin: 0 0 18px }
+.rec-kept li { border-top: 1px solid var(--line); padding: 18px 0 }
+.rec-kept li > p { font-weight: 600; color: var(--ink); margin: 0 }
+#rec-static { margin-top: 0 }
+.rec-links { display: grid; gap: 12px; margin-top: 28px }
+.rec-links a { justify-self: start }
+.rec-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+@media (max-width: 520px) {
+  .rec-add { grid-template-columns: minmax(0, 1fr) }
+  #rec-page .rec-row > .button, #rec-page .rec-row > .line-button { width: 100% }
+}
+@media print { #recorder { display: none } }
