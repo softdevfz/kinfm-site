@@ -716,8 +716,12 @@
     on('delete-ask', () => { get('delete-ask').hidden = true; get('delete-confirm').hidden = false; get('delete-yes').focus(); });
     on('delete-no', () => { get('delete-ask').hidden = false; get('delete-confirm').hidden = true; get('delete-ask').focus(); });
     on('delete-yes', async () => {
-      try { await flushing; if (db) await removeSession(session.id); } catch (error) { return say(copy.errGeneric, true); }
+      const gone = session;
+      await flushing.catch(() => {});
+      session = null; // From here nothing can write it back.
+      try { if (db) await removeSession(gone.id); } catch (error) { session = gone; return say(copy.errGeneric, true); }
       get('audio').removeAttribute('src');
+      get('notes').replaceChildren(); get('index').value = '';
       await home(); say(copy.deletedStatus);
     });
     on('again', () => { if (atRisk()) return void say(copy.errSaveFailed, true); say(''); home(); });
