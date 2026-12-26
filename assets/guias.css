@@ -208,3 +208,123 @@
   .choices li { border: 0; padding: 3pt 0 }
   #picked li { padding: 6pt 0 15pt }
 }
+
+/* Family photo worksheet */
+@media screen {
+  .photo-paper, #photo-tool.interactive .photo-value { display: none }
+  #photo-tool > section { max-width: 860px; margin: 48px auto 0 }
+  #photo-tool h1 { font-size: clamp(2rem, 4vw, 3.2rem) }
+  #photo-tool .interview-intro { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) }
+  .photo-preview, .photo-sheet {
+    margin: 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: clamp(18px, 3vw, 36px);
+    border-radius: 12px;
+  }
+  .photo-preview {
+    border-top: 5px solid var(--accent);
+    box-shadow: 7px 7px 0 var(--sage);
+    display: grid;
+    gap: 12px;
+    font-size: .86rem;
+    line-height: 1.4;
+  }
+  .photo-preview figcaption { color: var(--accent-dark); font-weight: 600 }
+  .photo-preview strong { font: 400 1.55rem/1.15 var(--serif); letter-spacing: -.035em }
+  .photo-preview span { color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 15px }
+  #photo-tool fieldset { min-width: 0; margin: 0; padding: 0; border: none }
+  #photo-tool legend { margin-bottom: 16px; padding: 0 }
+  .photo-topics { display: flex; flex-wrap: wrap; gap: 10px }
+  .photo-topics label, .photo-flag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    line-height: 1.35;
+    cursor: pointer;
+  }
+  .photo-topics label {
+    border-radius: 8px;
+    padding: 10px 14px;
+    background: var(--white);
+    border: 1px solid var(--muted);
+  }
+  .photo-topics label:has(:checked) { background: var(--sage); border-color: var(--ink) }
+  .photo-topics input:checked + span { font-weight: 600 }
+  #photo-tool input { accent-color: var(--accent); width: 20px; height: 20px; flex: none; margin: 0 }
+  .photo-prompts section, [data-invitation] {
+    padding: clamp(16px, 3vw, 28px);
+    background: var(--white);
+    border-left: 3px solid var(--accent);
+    margin: 20px 0;
+  }
+  .photo-prompts h3 { margin-bottom: 16px; font: 400 1.55rem/1.2 var(--serif) }
+  .photo-prompts ol { list-style: none; padding: 0; margin: 0 }
+  .photo-prompts li + li { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px }
+  .photo-prompts strong { display: block; color: var(--accent-dark); font-size: .88rem }
+  #photo-tool .permission { margin: 20px 0 }
+  .photo-fields { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 16px }
+  .photo-field { grid-column: span 3 }
+  .photo-narrator, .photo-place, .photo-date { grid-column: span 2 }
+  .photo-people, .photo-story { grid-column: 1 / -1 }
+  .photo-field label { display: block; font-weight: 600; line-height: 1.4; margin-bottom: 6px }
+  .photo-field textarea {
+    width: 100%;
+    display: block;
+    padding: 10px;
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+    color: var(--ink);
+    background: white;
+    resize: vertical;
+    min-height: 48px;
+    outline-offset: 3px;
+  }
+  .photo-value { min-height: 32px; border-bottom: 1px solid var(--muted) }
+  .photo-flag { margin: 12px 0 20px }
+  [data-invitation] { user-select: text; -webkit-user-select: text }
+  #photo-tool [role="status"] { color: var(--accent-dark); margin: 12px 0 0 }
+}
+@media screen and (max-width: 920px) {
+  #photo-tool .interview-intro { grid-template-columns: minmax(0, 1fr) }
+  .photo-preview { gap: 8px }
+  .photo-preview span { padding-bottom: 8px }
+}
+@media screen and (max-width: 700px) {
+  .photo-fields, .photo-topics { display: flex; flex-direction: column }
+  #photo-tool .list-controls > * { width: 100% }
+}
+@media print {
+  #photo-tool .photo-screen, #photo-tool fieldset, .photo-field textarea,
+  #photo-tool:not(.interactive) #photo-choice, #photo-tool.print-blank #photo-choice { display: none }
+  .photo-paper h2 { margin: 0 0 2mm; font: 17pt/1.1 Georgia, serif }
+  .photo-paper p, .photo-prompts ol { margin: 0 0 3mm }
+  .photo-prompts h3 { font-size: 11pt; margin: 2mm 0 1mm }
+  .photo-prompts ol { padding-left: 6mm }
+  .photo-prompts li strong { margin-right: 2mm }
+  .photo-field { margin-bottom: 2mm }
+  .photo-field label, .photo-flag { display: block; font: bold 10pt/1.25 Arial, sans-serif; break-after: avoid }
+  .photo-value {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 8mm;
+    border-bottom: .5pt solid #666;
+    orphans: 2;
+    widows: 2;
+  }
+  #photo-tool:is(.print-blank, :not(.interactive)) :is(.photo-people, .photo-story, .photo-detail) .photo-value {
+    min-height: 20mm;
+  }
+  .photo-flag span::before {
+    content: "";
+    display: inline-block;
+    width: 4mm;
+    height: 4mm;
+    margin-right: 2mm;
+    vertical-align: middle;
+    text-align: center;
+    border: 1pt solid;
+  }
+  #photo-tool:not(.print-blank) #photo-pending:checked + span::before { content: "X" }
+}
