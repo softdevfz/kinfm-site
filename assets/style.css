@@ -1553,7 +1553,6 @@ input::placeholder {
 
 /* Founders: four steps and a single active offer. */
 .steps-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.list-price { color: var(--muted); font-size: 1.2rem; margin: 0; }
 .coming-soon { font-size: 1.5rem; font-weight: 600; }
 .price-card .button { white-space: normal; text-align: center; }
 .story-contact { align-self: center; }
