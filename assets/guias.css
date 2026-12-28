@@ -54,6 +54,7 @@
 }
 .guide .line-button:hover:not(:disabled) { background: var(--paper) }
 .quick .line-button { margin-top: 12px; font-size: .9rem }
+#quick-share { display: inline-block; text-align: center; text-decoration: none }
 .choices { padding-left: 1.5em; margin: 0 }
 .choices li { border-top: 1px solid var(--line); line-height: 1.5 }
 .choices label { display: block; padding-block: 15px }
@@ -199,7 +200,7 @@
   body, .guide { background: white; color: black; font: 11pt/1.4 Georgia, serif }
   .guide { margin: 0; padding: 0; width: 100%; max-width: none }
   .site-header, .skip, .footer, .guide-sample, .guide-bar, .guide button, .guide input,
-  .guide .eyebrow, .interview-lead, #topics, #interview:not(.print-list) #list, .print-list > :not(#list),
+  .guide .eyebrow, .interview-lead, #quick-share, #topics, #interview:not(.print-list) #list, .print-list > :not(#list),
   #list > :not(h2, .print-note, #picked) { display: none !important }
   .print-list #list, .print-note, .interview-intro { display: block }
   .interview-intro, .quick, #list, .permission, .guide-tips, .question-topic {

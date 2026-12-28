@@ -82,6 +82,12 @@
     for (const box of openers) select(box.nextElementSibling.textContent);
     refresh();
   });
+  // Without a share sheet the link opens WhatsApp. It never carries the reader's own list.
+  byId('quick-share').addEventListener('click', event => {
+    if (!navigator.share) return;
+    event.preventDefault();
+    navigator.share({text: new URL(byId('quick-share').href).searchParams.get('text')}).catch(() => {});
+  });
   byId('add').addEventListener('click', addCustom);
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.isComposing) addCustom();
