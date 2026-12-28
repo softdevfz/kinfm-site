@@ -347,7 +347,10 @@
     const invalidBox = el('baja-invalido');
     const okBox = el('baja-ok');
     const errorMsg = el('form-error');
-    const token = new URLSearchParams(win.location.search).get('t') || '';
+    // New mails carry the token after '#', which browsers never send to the server (security, 28-12-2026).
+    // '?t=' keeps working forever: those links were already sent.
+    const token = new URLSearchParams((win.location.hash || '').slice(1)).get('t')
+      || new URLSearchParams(win.location.search).get('t') || '';
 
     if (!TOKEN_RE.test(token)) {
       form.hidden = true;
