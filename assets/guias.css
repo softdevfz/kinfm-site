@@ -165,6 +165,10 @@
 #picked li { border-bottom: 1px solid var(--line); padding-block: 10px }
 #picked button { margin-left: 10px; font-size: .86rem }
 .list-controls { display: flex; gap: 12px; flex-wrap: wrap }
+.list-next { margin-top: 22px }
+.list-next p { margin: 0 0 10px }
+.list-next span { font-size: .9rem; color: var(--muted) }
+#muestra-gratis { scroll-margin-top: 24px }
 #list .fine, #manual { margin: 16px 0 0 }
 .guide-tips ul { padding-left: 1.2em }
 .guide-tips li { margin-bottom: 12px }
