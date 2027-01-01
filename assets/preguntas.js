@@ -82,6 +82,15 @@
     for (const box of openers) select(box.nextElementSibling.textContent);
     refresh();
   });
+  const all = Array.from(boxes.keys());
+  for (const button of guide.querySelectorAll('[data-pack]')) {
+    button.addEventListener('click', () => {
+      for (const n of button.dataset.pack.split(' ')) select(all[n]);
+      byId('list').focus({preventScroll: true});  // Focus alone stops halfway down a long list.
+      byId('list').scrollIntoView();
+      refresh();
+    });
+  }
   // Without a share sheet the link opens WhatsApp. It never carries the reader's own list.
   byId('quick-share').addEventListener('click', event => {
     if (!navigator.share) return;
@@ -117,7 +126,7 @@
 
   // Keep the unenhanced page readable and printable even if this script is unavailable.
   for (const box of boxes.values()) box.hidden = false;
-  for (const id of ['list', 'quick-add', 'hint']) byId(id).hidden = false;
+  for (const id of ['list', 'quick-add', 'hint', 'packs']) byId(id).hidden = false;
   guide.querySelector('.guide-bar').hidden = false;
   guide.classList.add('interactive');
 })();

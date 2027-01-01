@@ -128,7 +128,9 @@
   margin-bottom: 0;
 }
 .topic-links a { display: block; padding: 10px 0; font-weight: 500; line-height: 1.45 }
-#funny { margin-top: 42px }
+#funny, #packs { margin-top: 42px }
+.pack-buttons { display: flex; flex-wrap: wrap; gap: 12px }
+.print-only { display: none }
 .question-topic { margin-top: 42px }
 .question-topic h3 {
   display: flex;
@@ -183,7 +185,7 @@
   .guide-bar button { line-height: 1.25 }
   .topic-links { font-size: .92rem }
   .funny-links { grid-template-columns: 1fr; font-size: 1rem }
-  .quick .line-button, .list-controls button { width: 100% }
+  .quick .line-button, .list-controls button, .pack-buttons button { width: 100% }
   .guide-sample .actions { gap: 12px }
 }
 /* On a phone the questions page opens with a question in view. */
@@ -202,7 +204,7 @@
   body, .guide { background: white; color: black; font: 11pt/1.4 Georgia, serif }
   .guide { margin: 0; padding: 0; width: 100%; max-width: none }
   .site-header, .skip, .footer, .guide-sample, .guide-bar, .guide button, .guide input,
-  .guide .eyebrow, .interview-lead, #quick-share, #topics, #interview:not(.print-list) #list, .print-list > :not(#list),
+  .guide .eyebrow, .interview-lead, #quick-share, #topics, #interview:not(.print-list) #list, .print-list > :not(#list, .print-only),
   #list > :not(h2, .print-note, #picked) { display: none !important }
   .print-list #list, .print-note, .interview-intro { display: block }
   .interview-intro, .quick, #list, .permission, .guide-tips, .question-topic {
@@ -218,6 +220,11 @@
   #interview .choices label { display: block; padding: 0 }
   .choices li { border: 0; padding: 3pt 0 }
   #picked li { padding: 6pt 0 15pt }
+  .guide .print-only { display: block }
+  .print-sheet-head { margin-bottom: 14pt }
+  .guide .print-sheet-head p { display: flex; gap: 6pt; margin: 0 0 9pt }
+  .print-sheet-head p:not(.print-check)::after { content: ""; flex: 1; border-bottom: .5pt solid #666 }
+  .guide .print-sheet-foot { margin: 16pt 0 0; padding-top: 5pt; border-top: .5pt solid #666; font-size: 9pt }
 }
 
 .guide-more { max-width: 860px; margin: 28px auto 0 }
