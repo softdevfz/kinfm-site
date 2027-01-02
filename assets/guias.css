@@ -177,6 +177,10 @@
   padding-top: 40px;
   border-top: 1px solid var(--line);
 }
+.guide-demo { margin: 20px 0; padding: 16px 20px; background: var(--white); border: 1px solid var(--line); border-radius: 12px }
+.guide-demo h3 { font-size: 1.05rem; margin: 0 0 10px }
+.guide-demo audio { display: block; width: 100%; max-width: 460px }
+.guide-demo .demo-caption { margin: 8px 0 0; font-size: .88rem; color: var(--muted) }
 .print-note { display: none }
 @media (max-width: 920px) {
   .interview-intro { grid-template-columns: 1fr; margin-bottom: 28px }
